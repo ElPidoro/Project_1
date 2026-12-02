@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ритм і Рішення — Персональна аналітика звичок та енергії</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="header-top-row">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M58 14.5 C34 10.5 13 28.5 13 52 C13 68.5 22 81.5 34.5 85 C39 86.2 41.5 82 39 76.5 C36.5 71 39.5 64 43 60.5"
+                stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"
+              />
+              <path
+                d="M83.5 38 C87 52 82.5 67.5 71 77.5 C61 86 48 89 37 87"
+                stroke="currentColor" stroke-width="4.4" stroke-linecap="round"
+              />
+              <circle cx="47.5" cy="33.5" r="6.2" stroke="currentColor" stroke-width="4.4" />
+              <path
+                d="M25.5 62.5 C27 52 34.5 46.5 43.5 46 C49 45.7 54 44 58.5 39.5 C61.5 36.5 64.5 33 67.5 35 C70 36.7 67.5 42 64.5 46 C60.5 51.2 56.5 54 55 55.5 C59.5 56.5 63.5 59.5 62.5 65.5 C61.8 69.5 59.5 74.5 56.5 74 C54 73.5 54.5 67.5 53.5 64 C52 61 48 60.5 43 60.5 M31.5 57.5 C34.5 54 38.5 53.5 41 54.5"
+                stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"
+              />
+              <path
+                d="M76.8 9.5 L78.1 17.2 L85.6 19.3 L78.7 23.0 L79.1 30.7 L73.5 25.3 L66.2 28.0 L69.6 21.0 L64.8 14.9 L72.5 16.0 Z"
+                stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" fill="none"
+              />
+              <circle cx="74.5" cy="20.5" r="2.1" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <h1>Ритм і Рішення</h1>
+            <p id="current-date-label" class="subtitle"></p>
+          </div>
+        </div>
+
+        <div class="header-right-actions">
+          <button type="button" class="btn btn-secondary btn-sm demo-toggle-btn" id="demo-mode-toggle-btn" title="Перемкнути демонстраційний режим">
+            🧪 Демо-режим: Вимк
+          </button>
+          <button type="button" class="profile-header-btn" id="profile-header-btn" title="Мій профіль">
+            <span class="profile-header-avatar"><img src="avatar.jpg" alt="Аватар" class="profile-header-avatar-img" /></span>
+            <span class="profile-header-name" id="header-profile-name">Користувач</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="demo-mode-banner" class="demo-banner" style="display: none">
+        <span>🧪 <strong>Демо-режим активний:</strong> ти переглядаєш 45-денний приклад даних. Твої реальні дані збережені окремо.</span>
+        <button type="button" id="demo-exit-btn" class="btn btn-secondary btn-sm">Повернутися до моїх даних</button>
+      </div>
+
+      <div class="header-controls">
+        <nav class="main-nav" id="main-nav" aria-label="Навігація розділами">
+          <span class="nav-indicator" id="nav-indicator"></span>
+          <button class="nav-btn active" data-tab="today">
+            Сьогодні <span class="nav-badge" id="nav-badge-today">0</span>
+          </button>
+          <button class="nav-btn" data-tab="analytics">
+            Аналітика <span class="nav-badge" id="nav-badge-streak">🔥0</span>
+          </button>
+          <button class="nav-btn" data-tab="balance">Колесо балансу</button>
+          <button class="nav-btn" data-tab="journal">Рефлексія</button>
+          <button class="nav-btn" data-tab="achievements">
+            Досягнення <span class="nav-badge" id="nav-badge-ach">0/8</span>
+          </button>
+          <button class="nav-btn" data-tab="manage">Керування</button>
+        </nav>
+
+        <div class="theme-switcher" title="Кольорова тема">
+          <button class="theme-dot active" data-set-theme="emerald" aria-label="Смарагдова тема"></button>
+          <button class="theme-dot" data-set-theme="ocean" aria-label="Синя тема"></button>
+          <button class="theme-dot" data-set-theme="amber" aria-label="Бурштинова тема"></button>
+          <button class="theme-dot" data-set-theme="violet" aria-label="Фіолетова тема"></button>
+          <button class="theme-dot" data-set-theme="rose" aria-label="Малинова тема"></button>
+          <button class="theme-dot" data-set-theme="teal" aria-label="Бірюзова тема"></button>
+          <button class="theme-dot" data-set-theme="crimson" aria-label="Червона тема"></button>
+          <button class="theme-dot" data-set-theme="indigo" aria-label="Індиго тема"></button>
+          <button class="theme-dot" data-set-theme="coral" aria-label="Коралова тема"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- СТОРІНКА 1: СЬОГОДНІ -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="today-top-grid">
+        <div class="card clickable-top-card" data-goto="analytics" title="Відкрити аналітику">
+          <div class="card-header">
+            <h2>Прогрес дня</h2>
+            <span id="today-percent-badge" class="badge">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="today-progress-bar" class="progress-fill sweep-once" style="width: 0%"></div>
+          </div>
+          <p id="today-summary-text" class="muted-text">Виконано 0 із 0 активних звичок</p>
+        </div>
+
+        <div class="card clickable-top-card" data-goto="balance" title="Відкрити колесо балансу">
+          <div class="card-header">
+            <h2>Індекс гармонії</h2>
+            <span id="balance-avg-badge" class="badge">0%</span>
+          </div>
+          <p id="weakest-sphere-hint" class="muted-text">Найбільше просідає: —</p>
+          <p class="muted-text" style="margin-top: 8px">Динамічна модель балансу →</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Фокус-таймер</h2>
+            <span id="focus-sessions-badge" class="badge">Сесій: 0</span>
+          </div>
+          <div class="focus-row">
+            <strong id="focus-timer-display" class="focus-clock">25:00</strong>
+            <div class="focus-presets">
+              <button class="pill" data-mins="15">15хв</button>
+              <button class="pill active" data-mins="25">25хв</button>
+              <button class="pill" data-mins="45">45хв</button>
+            </div>
+          </div>
+          <div class="focus-meta-row" style="margin-top: 8px">
+            <select id="focus-category-select" aria-label="Сфера фокус-сесії">
+              <option value="Навчання">Навчання</option>
+              <option value="Особисте">Особисті проєкти</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Здоров'я">Здоров'я</option>
+              <option value="Відпочинок">Відпочинок</option>
+            </select>
+          </div>
+          <div class="btn-row" style="margin-top: 10px">
+            <button id="focus-start-btn" class="btn btn-primary">Старт</button>
+            <button id="focus-reset-btn" class="btn btn-secondary">Скинути</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card energy-card">
+        <div class="card-header wrap" style="margin-bottom: 0">
+          <div>
+            <h3>Самопочуття та енергія сьогодні</h3>
+            <p class="muted-text" id="energy-status-text">Оціни свій стан — це впливає на рекомендоване навантаження дня</p>
+          </div>
+          <div class="energy-pills" id="energy-pills">
+            <button class="energy-btn" data-energy="1">😫 1</button>
+            <button class="energy-btn" data-energy="2">😕 2</button>
+            <button class="energy-btn" data-energy="3">😐 3</button>
+            <button class="energy-btn" data-energy="4">🙂 4</button>
+            <button class="energy-btn" data-energy="5">⚡ 5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <h2>Чекліст звичок на сьогодні</h2>
+          <div class="quick-bulk-actions">
+            <button id="complete-all-btn" class="btn btn-secondary btn-sm">Відмітити всі</button>
+            <button id="clear-today-btn" class="btn btn-secondary btn-sm">Скинути день</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div id="category-filters" class="filter-pills">
+            <button class="pill active" data-cat="Усі">Усі</button>
+            <button class="pill" data-cat="Спорт">Спорт</button>
+            <button class="pill" data-cat="Навчання">Навчання</button>
+            <button class="pill" data-cat="Сон">Сон</button>
+            <button class="pill" data-cat="Відпочинок">Відпочинок</button>
+            <button class="pill" data-cat="Здоров'я">Здоров'я</button>
+          </div>
+          <div class="search-sort-group">
+            <input type="text" id="habit-search-input" placeholder="Пошук звички..." />
+            <select id="habit-sort-select" aria-label="Сортування">
+              <option value="default">За порядком</option>
+              <option value="undone">Спочатку невиконані</option>
+              <option value="streak">За стріком</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="quick-add-form" class="inline-form">
+          <input type="text" id="habit-title-input" placeholder="Нова звичка (напр. 20 хв читання або прогулянка)..." required maxlength="60" />
+          <select id="habit-cat-select">
+            <option value="Спорт">Спорт</option>
+            <option value="Навчання">Навчання</option>
+            <option value="Сон">Сон</option>
+            <option value="Відпочинок">Відпочинок</option>
+            <option value="Здоров'я">Здоров'я</option>
+            <option value="Особисте">Особисте</option>
+          </select>
+          <button type="submit" class="btn btn-primary">+ Додати</button>
+        </form>
+
+        <ul id="today-habit-list" class="habit-list"></ul>
+      </div>
+
+      <div class="today-bottom-grid" id="today-bottom-grid">
+        <!-- АДАПТИВНИЙ ПЛАНУВАЛЬНИК -->
+        <div class="card adaptive-planner-card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Адаптивний планувальник</h2>
+              <p class="muted-text" id="planner-capacity-subtitle">Рекомендована ємність: 6 балів</p>
+            </div>
+            <span id="daily-tasks-badge" class="badge">0 / 6 б.</span>
+          </div>
+
+          <div class="progress-track" style="margin-bottom: 10px">
+            <div id="planner-load-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div id="planner-overload-alert" class="overload-alert" style="display: none">
+            <div id="planner-overload-text"></div>
+            <button type="button" id="auto-adapt-schedule-btn" class="btn btn-primary btn-sm">Адаптувати розклад</button>
+          </div>
+
+          <form id="daily-task-form" class="planner-form">
+            <input type="text" id="daily-task-input" placeholder="Нова задача..." required maxlength="70" />
+            <select id="daily-task-load" aria-label="Важкість задачі">
+              <option value="1">Легка (1 б.)</option>
+              <option value="2" selected>Середня (2 б.)</option>
+              <option value="3">Важка (3 б.)</option>
+            </select>
+            <select id="daily-task-priority" aria-label="Пріоритет">
+              <option value="high">Високий</option>
+              <option value="medium" selected>Середній</option>
+              <option value="low">Низький</option>
+            </select>
+            <button type="submit" class="btn btn-primary">+ Додати</button>
+          </form>
+
+          <ul id="daily-task-list" class="daily-task-list"></ul>
+        </div>
+
+        <!-- ОПЦІОНАЛЬНИЙ ТРЕКЕР ВОДИ -->
+        <div class="card water-card" id="water-tracker-card" style="display: none">
+          <div class="card-header wrap">
+            <div>
+              <h2>Гідратація (опціонально)</h2>
+              <p class="muted-text" id="water-status-text">Випито 0.0 з 2.0 л (ціль: 8 склянок)</p>
+            </div>
+            <span id="water-badge" class="badge">0 / 8 💧</span>
+          </div>
+
+          <div id="water-glasses" class="water-glasses" aria-label="Трекер води"></div>
+
+          <div class="water-controls">
+            <button type="button" id="water-minus-btn" class="btn btn-secondary">−1 склянка</button>
+            <button type="button" id="water-plus-btn" class="btn btn-primary">+1 склянка</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <div>
+            <h2>Ритм останніх 7 днів</h2>
+            <p class="muted-text">Натисни на день, щоб переглянути деталі в інтегрованій тепловій карті</p>
+          </div>
+          <span id="week-rhythm-avg-badge" class="badge">Середнє: 0%</span>
+        </div>
+        <div id="week-rhythm-strip" class="week-rhythm-strip"></div>
+      </div>
+    </section>
+
+    <!-- СТОРІНКА 2: ПЕРСОНАЛЬНА АНАЛІТИКА + ТЕПЛОВА КАРТА + ЕКСПЕРИМЕНТИ -->
+    <section id="tab-analytics" class="tab-panel">
+      <div class="card heatmap-period-bar">
+        <span class="heatmap-period-label">Період аналітики:</span>
+        <div class="period-switch">
+          <button class="pill" data-days="30">30 днів</button>
+          <button class="pill active" data-days="90">90 днів</button>
+          <button class="pill" data-days="180">180 днів</button>
+        </div>
+      </div>
+
+      <div class="stats-row analytics-kpi-row">
+        <div class="card stat-card">
+          <span class="muted-text">Реалістична ємність дня</span>
+          <strong id="analytics-capacity-val" class="stat-value">6 балів</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Ефективність за 7 днів</span>
+          <strong id="analytics-week-rate" class="stat-value">0%</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Фокус-час за тиждень</span>
+          <strong id="analytics-week-focus" class="stat-value">0 хв</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Середня енергія тижня</span>
+          <strong id="analytics-week-energy" class="stat-value">— / 5</strong>
+        </div>
+      </div>
+
+      <!-- ІНТЕГРОВАНА ТЕПЛОВА КАРТА (ПЕРЕНЕСЕНА ВИЩЕ) -->
+      <div class="stats-row">
+        <div class="card stat-card">
+          <span class="muted-text">Найкраща серія (стрік)</span>
+          <strong id="stat-best-streak" class="stat-value">0 дн.</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Активних днів поспіль</span>
+          <strong id="stat-current-streak" class="stat-value">0 дн.</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Середня активність</span>
+          <strong id="stat-avg-rate" class="stat-value">0%</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <h2>Теплова карта активності</h2>
+          <div class="heatmap-controls">
+            <select id="heatmap-cat-filter" aria-label="Категорія для сітки">
+              <option value="Усі">Усі категорії</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Навчання">Навчання</option>
+              <option value="Сон">Сон</option>
+              <option value="Відпочинок">Відпочинок</option>
+              <option value="Здоров'я">Здоров'я</option>
+              <option value="Особисте">Особисте</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="heatmap-grid" class="heatmap-grid" role="grid"></div>
+
+        <div class="heatmap-footer">
+          <span class="muted-text">Натисни на клітинку, щоб побачити повну аналітику дня</span>
+          <div class="legend">
+            <span>Менше</span>
+            <span class="cell lv-0"></span>
+            <span class="cell lv-1"></span>
+            <span class="cell lv-2"></span>
+            <span class="cell lv-3"></span>
+            <span class="cell lv-4"></span>
+            <span>Більше</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heatmap-bottom-grid" style="margin-bottom: 16px">
+        <div class="card" id="day-inspector-card">
+          <h3 id="inspector-date-title">Деталі обраного дня</h3>
+          <div id="inspector-date-body" class="muted-text">Обери будь-який квадратик на тепловій карті вище.</div>
+        </div>
+
+        <div class="card">
+          <h3>Активність за днями тижня</h3>
+          <div id="weekday-bars" class="weekday-bars"></div>
+        </div>
+      </div>
+
+      <!-- ВІДПОВІДІ НА КЛЮЧОВІ ЗАПИТАННЯ -->
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Чому в одні дні я продуктивніший?</h2>
+              <span class="muted-text" id="analytics-drivers-subtitle">Порівняння пікових та спадних днів</span>
+            </div>
+            <span id="analytics-drivers-badge" class="badge">Аналіз</span>
+          </div>
+          <p id="analytics-insight-text" class="muted-text" style="margin-bottom: 12px"></p>
+          <div id="analytics-drivers-list" class="drivers-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Які звички впливають на енергію?</h2>
+              <span class="muted-text">Зміна середньої енергії та фокусу при виконанні</span>
+            </div>
+          </div>
+          <div id="analytics-correlations-list" class="cat-breakdown-list"></div>
+        </div>
+      </div>
+
+      <!-- РЕЗУЛЬТАТИ ЕКСПЕРИМЕНТІВ -->
+      <div class="card" style="margin-top: 16px">
+        <div class="card-header wrap">
+          <div>
+            <h2>Експерименти: чи дійсно зміна звички покращила результати?</h2>
+            <p class="muted-text">Порівняння «До» і «Після» · Додати новий експеримент можна у вкладці «Керування»</p>
+          </div>
+        </div>
+        <div id="experiments-list" class="experiments-list"></div>
+      </div>
+
+      <div class="analytics-grid" style="margin-top: 16px">
+        <div class="card">
+          <div class="card-header wrap">
+            <h2>Динаміка за останні 7 днів</h2>
+            <span class="muted-text">Виконання активних звичок</span>
+          </div>
+          <div id="weekly-chart" class="weekly-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header wrap">
+            <h2>Енергія за 7 днів</h2>
+            <span class="muted-text">Щоденний рівень самопочуття</span>
+          </div>
+          <div id="analytics-energy-chart" class="weekly-chart"></div>
+        </div>
+      </div>
+
+      <div class="analytics-grid" style="margin-top: 16px">
+        <div class="card">
+          <div class="card-header wrap">
+            <h2>Прогрес за категоріями</h2>
+            <span class="muted-text">Частка виконань за 7 днів</span>
+          </div>
+          <div id="category-breakdown" class="cat-breakdown-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header wrap">
+            <h2>Рейтинг звичок за стабільністю</h2>
+            <span class="muted-text">За останні 7 днів</span>
+          </div>
+          <div id="analytics-habit-ranking" class="cat-breakdown-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТОРІНКА 3: ДИНАМІЧНЕ КОЛЕСО БАЛАНСУ -->
+    <section id="tab-balance" class="tab-panel">
+      <div class="balance-layout">
+        <div class="card canvas-card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Динамічне колесо балансу</h2>
+              <span class="muted-text" id="harmony-score-text">Індекс гармонії: 0%</span>
+            </div>
+            <div class="snapshot-controls">
+              <select id="snapshot-select" aria-label="Збережені зрізи"></select>
+              <button id="save-week-snapshot-btn" class="btn btn-secondary">Зафіксувати зріз</button>
+            </div>
+          </div>
+          <canvas id="balance-canvas" width="420" height="420"></canvas>
+          <div class="canvas-legend">
+            <span><i class="dot-solid"></i> Поточний стан</span>
+            <span><i class="dot-dashed"></i> Обраний зріз для порівняння</span>
+          </div>
+
+          <div class="harmony-breakdown-box" id="harmony-breakdown-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Сфери життя та 7-денний тренд</h2>
+              <p class="muted-text">Автоматично розраховується зі звичок, фокусу та задач або коригується вручну.</p>
+            </div>
+            <button type="button" id="balance-mode-toggle-btn" class="btn btn-secondary btn-sm">Режим: Динамічний</button>
+          </div>
+          <div id="sliders-container" class="sliders-list"></div>
+
+          <div class="advice-box">
+            <p id="balance-advice-text">Порада: оціни сфери життя.</p>
+            <button id="add-weak-habit-btn" class="btn btn-primary">Додати звичку для просілої сфери</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТОРІНКА 4: ЩОДЕННИК РЕФЛЕКСІЇ -->
+    <section id="tab-journal" class="tab-panel">
+      <div class="card">
+        <div class="card-header wrap">
+          <div>
+            <h2>Щоденник рефлексії</h2>
+            <p class="muted-text" id="journal-active-date-label">Структурована рефлексія за сьогодні</p>
+          </div>
+          <span id="journal-saved-badge" class="badge" style="opacity: 0">Додано ✓</span>
+        </div>
+
+        <div class="journal-tags-bar">
+          <div class="journal-tags" id="journal-tags"></div>
+          <div class="journal-add-tag">
+            <input type="text" id="new-tag-input" placeholder="Новий #тег..." maxlength="24" />
+            <button type="button" id="add-tag-btn" class="btn btn-secondary btn-sm">+ Тег</button>
+          </div>
+        </div>
+
+        <form id="journal-form" class="journal-form">
+          <div class="reflection-prompts-grid">
+            <input type="text" id="reflection-helped-input" placeholder="⚡ Що дало енергію / допомогло?" maxlength="100" />
+            <input type="text" id="reflection-hindered-input" placeholder="🧱 Що заважало / виснажувало?" maxlength="100" />
+            <input type="text" id="reflection-takeaway-input" placeholder="💡 Що змінити завтра?" maxlength="100" />
+          </div>
+          <textarea id="journal-textarea" class="journal-textarea" rows="3" placeholder="Вільні думки та спостереження про день..."></textarea>
+          <div class="btn-row" style="margin-top: 10px">
+            <button type="submit" class="btn btn-primary">+ Зберегти рефлексію</button>
+            <button type="button" id="journal-clear-btn" class="btn btn-secondary">Очистити</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <div>
+            <h2>Журнал спостережень</h2>
+            <span class="muted-text" id="journal-count-label">0 записів</span>
+          </div>
+          <div class="search-sort-group">
+            <input type="text" id="journal-search-input" placeholder="Пошук у нотатках..." />
+            <select id="journal-filter-tag" aria-label="Фільтр за тегом">
+              <option value="Усі">Усі теги</option>
+            </select>
+          </div>
+        </div>
+        <div id="journal-feed" class="journal-feed"></div>
+      </div>
+    </section>
+
+    <!-- СТОРІНКА 5: ДОСЯГНЕННЯ (СТАЛИЙ РОЗВИТОК) -->
+    <section id="tab-achievements" class="tab-panel">
+      <div class="card level-card clickable-rank-card" id="rank-card-trigger" title="Натисни, щоб перейти до списку всіх рангів">
+        <div class="card-header wrap">
+          <div>
+            <span class="badge" id="user-level-badge">Рівень 1</span>
+            <h2 style="margin-top: 6px" id="user-rank-title">Новачок ритму</h2>
+          </div>
+          <div style="text-align: right">
+            <strong id="user-xp-label" class="stat-value">0 XP</strong>
+            <div class="muted-text" style="font-size: 0.78rem" id="rank-next-preview">Натисни, щоб побачити всі ранги ▾</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="xp-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="muted-text" id="xp-next-hint">До наступного рівня: 200 XP</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="card stat-card">
+          <span class="muted-text">Дні стійкого ритму</span>
+          <strong id="ach-rhythm-days" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Дні без перевантаження</span>
+          <strong id="ach-balanced-days" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Відкрито нагород</span>
+          <strong id="ach-unlocked-count" class="stat-value">0 / 8</strong>
+        </div>
+      </div>
+
+      <div id="achievements-grid" class="achievements-grid"></div>
+
+      <div class="achievements-bottom-grid">
+        <div class="card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Джерела сталого досвіду (XP)</h2>
+              <p class="muted-text">Винагорода за ритм, реалістичність, рефлексію та фокус</p>
+            </div>
+          </div>
+          <div id="xp-breakdown-list" class="cat-breakdown-list"></div>
+        </div>
+
+        <div class="card" id="rank-ladder-card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Шлях рангів</h2>
+              <p class="muted-text" id="rank-ladder-subtitle">Усього 10 рангів</p>
+            </div>
+            <span id="rank-ladder-badge" class="badge">1 / 10</span>
+          </div>
+          <div id="rank-ladder-list" class="rank-ladder-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТОРІНКА 6: КЕРУВАННЯ ТА НАЛАШТУВАННЯ -->
+    <section id="tab-manage" class="tab-panel">
+      <div class="card">
+        <div class="card-header wrap">
+          <div>
+            <h2>Налаштування продукту та модулів</h2>
+            <p class="muted-text">Керуй опціональними функціями, ємністю та режимом даних</p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <label class="setting-row">
+            <div>
+              <strong>Трекер гідратації (вода)</strong>
+              <p class="muted-text">Опціональний віджет на вкладці «Сьогодні»</p>
+            </div>
+            <input type="checkbox" id="setting-water-toggle" />
+          </label>
+
+          <div class="setting-row">
+            <div>
+              <strong>Ручна ємність дня (бали навантаження)</strong>
+              <p class="muted-text">Залиш порожнім для автоматичного розрахунку з історії</p>
+            </div>
+            <div class="inline-form" style="margin-bottom: 0">
+              <input type="number" id="setting-capacity-input" min="3" max="15" placeholder="Авто" style="width: 90px" />
+              <button type="button" id="setting-capacity-save-btn" class="btn btn-secondary btn-sm">Зберегти</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Демонстраційний режим</strong>
+              <p class="muted-text">Окремий простір із 45-денною історією для тестування аналітики</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="manage-demo-toggle-btn" class="btn btn-secondary btn-sm">Увімкнути демо</button>
+              <button type="button" id="manage-demo-reset-btn" class="btn btn-secondary btn-sm">Оновити демо-дані</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <div>
+            <h2>Створити експеримент зі звичкою</h2>
+            <p class="muted-text">Запусти перевірку гіпотези; результати «До» і «Після» відображаються у вкладці «Аналітика»</p>
+          </div>
+        </div>
+        <form id="experiment-form" class="planner-form" style="margin-bottom: 0">
+          <select id="exp-habit-select" required aria-label="Звичка для експерименту"></select>
+          <select id="exp-metric-select" aria-label="Цільова метрика">
+            <option value="energy">Метрика: Енергія (1–5)</option>
+            <option value="focus">Метрика: Фокус-хвилини</option>
+            <option value="completion">Метрика: % виконання звичок</option>
+          </select>
+          <input type="text" id="exp-hypothesis-input" placeholder="Гіпотеза (напр. ранній сон підвищить енергію)..." maxlength="90" />
+          <button type="submit" class="btn btn-primary">+ Запустити експеримент</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <h2>Керування звичками</h2>
+          <span class="muted-text">Змінюй порядок, цілі на тиждень або архівуй</span>
+        </div>
+        <div id="manage-habits-list" class="manage-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <div>
+            <h2>Швидкі шаблони звичок</h2>
+            <p class="muted-text">Додай готові корисні звички в один клік</p>
+          </div>
+        </div>
+        <div id="habit-templates-grid" class="templates-grid"></div>
+      </div>
+    </section>
+
+    <!-- СТОРІНКА 7: ПРОФІЛЬ (БЕЗ СОЦІАЛЬНИХ ФУНКЦІЙ — ВІДКЛАДЕНО) -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="card profile-hero-card">
+        <div class="profile-hero-left">
+          <div class="profile-avatar-lg" id="profile-avatar-lg">
+            <img src="avatar.jpg" alt="Аватар" class="profile-avatar-lg-img" />
+          </div>
+          <div>
+            <h2 id="profile-nickname-display">Користувач</h2>
+            <p class="muted-text" id="profile-username-display">@my_rhythm</p>
+          </div>
+        </div>
+        <div class="profile-hero-right">
+          <span class="badge" id="profile-rank-badge">Новачок ритму</span>
+          <button type="button" id="profile-edit-toggle-btn" class="btn btn-secondary btn-sm">Редагувати</button>
+        </div>
+      </div>
+
+      <form id="profile-edit-form" class="card profile-edit-form" style="display: none">
+        <div class="card-header">
+          <h3>Редагування профілю</h3>
+        </div>
+        <div class="inline-form" style="margin-bottom: 0">
+          <input type="text" id="profile-nickname-input" placeholder="Нікнейм..." maxlength="32" required />
+          <input type="text" id="profile-username-input" placeholder="@username..." maxlength="28" required />
+          <button type="submit" class="btn btn-primary">Зберегти</button>
+        </div>
+      </form>
+
+      <div class="stats-row">
+        <div class="card stat-card">
+          <span class="muted-text">Найдовша серія</span>
+          <strong id="profile-longest-streak" class="stat-value">0 дн.</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="muted-text">Нинішня серія</span>
+          <strong id="profile-current-streak" class="stat-value">0 дн.</strong>
+        </div>
+        <div class="card stat-card clickable-top-card" data-goto="achievements" title="Відкрити досягнення та ранги">
+          <span class="muted-text">Твій ранг</span>
+          <strong id="profile-rank-stat" class="stat-value" style="font-size: 1.15rem">Новачок ритму</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header wrap">
+          <div>
+            <h2>Улюблені звички</h2>
+            <p class="muted-text">Натискай ⭐ щоб обрати головні звички профілю</p>
+          </div>
+          <span id="profile-fav-count" class="badge">0 обраних</span>
+        </div>
+        <div id="profile-fav-habits" class="profile-fav-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div class="footer-quote-box">
+        <span class="footer-quote-icon">✦</span>
+        <div>
+          <p id="footer-quote-text" class="footer-quote-text">Стійкий ритм важливіший за разовий ривок.</p>
+          <span class="muted-text footer-sub">Персональна підтримка рішень</span>
+        </div>
+        <button id="footer-next-quote-btn" class="btn btn-secondary btn-sm" title="Наступна порада">↻ Порада</button>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-pills">
+          <span class="footer-pill" id="footer-level-pill">Рівень 1 · 0 XP</span>
+          <span class="footer-pill" id="footer-streak-pill">🔥 Серія: 0 дн.</span>
+          <span class="footer-pill" id="footer-theme-pill">Тема: Смарагд</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="script-js/main.js"></script>
+</body>
+</html>
