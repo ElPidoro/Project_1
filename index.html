@@ -211,38 +211,68 @@
             <span id="daily-tasks-badge" class="badge">0 / 6 б.</span>
           </div>
 
-          <div class="progress-track" style="margin-bottom: 10px">
+          <div class="progress-track" style="margin-bottom: 8px">
             <div id="planner-load-bar" class="progress-fill" style="width: 0%"></div>
           </div>
+          <p class="muted-text" id="planner-speed-hint" style="font-size: 0.8rem; margin-bottom: 10px"></p>
 
           <div id="planner-overload-alert" class="overload-alert" style="display: none">
             <div id="planner-overload-text"></div>
-            <button type="button" id="auto-adapt-schedule-btn" class="btn btn-primary btn-sm">Адаптувати розклад</button>
+            <button type="button" id="auto-adapt-schedule-btn" class="btn btn-primary btn-sm">Прийняти всі рекомендації</button>
           </div>
+
+          <div id="planner-recommendations-list" class="recommendations-list" style="display: none"></div>
 
           <form id="daily-task-form" class="planner-form">
             <input type="text" id="daily-task-input" placeholder="Нова задача..." required maxlength="70" />
             <select id="daily-task-load" aria-label="Важкість задачі">
-              <option value="1">Легка (1 б.)</option>
-              <option value="2" selected>Середня (2 б.)</option>
-              <option value="3">Важка (3 б.)</option>
+              <option value="1">Легка (1 б. · ~15 хв)</option>
+              <option value="2" selected>Середня (2 б. · ~35 хв)</option>
+              <option value="3">Важка (3 б. · ~60 хв)</option>
             </select>
             <select id="daily-task-priority" aria-label="Пріоритет">
               <option value="high">Високий</option>
               <option value="medium" selected>Середній</option>
               <option value="low">Низький</option>
             </select>
+            <select id="daily-task-sphere" aria-label="Сфера">
+              <option value="Навчання">Навчання</option>
+              <option value="Особисте" selected>Особисте</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Здоров'я">Здоров'я</option>
+              <option value="Відпочинок">Відпочинок</option>
+            </select>
+            <input type="date" id="daily-task-deadline" aria-label="Дедлайн (опціонально)" title="Дедлайн (опціонально)" />
             <button type="submit" class="btn btn-primary">+ Додати</button>
           </form>
 
           <ul id="daily-task-list" class="daily-task-list"></ul>
+
+          <!-- DISRUPTION RECOVERY -->
+          <div class="disruption-box" id="disruption-box">
+            <div class="disruption-header">
+              <strong>🚨 Відновлення розкладу (Disruption Recovery)</strong>
+              <span class="muted-text" style="font-size: 0.8rem">Перепланування після втрати часу зі збереженням відпочинку</span>
+            </div>
+            <div class="planner-form" style="margin-top: 8px; margin-bottom: 8px">
+              <select id="disruption-preset-select" aria-label="Сценарій форс-мажору">
+                <option value="air_alert">🚨 Повітряна тривога / укриття (−90 хв)</option>
+                <option value="schedule_shift">🏫 Зміна навчального графіка (−60 хв)</option>
+                <option value="lost_two_hours">⏳ Втрачено 2 години дня (−120 хв)</option>
+                <option value="custom">⚙️ Власна втрата часу</option>
+              </select>
+              <input type="number" id="disruption-lost-mins" value="90" min="15" max="360" step="15" style="width: 95px" title="Втрачено хвилин" />
+              <button type="button" id="disruption-plan-btn" class="btn btn-secondary btn-sm">Перепланувати</button>
+            </div>
+            <div id="disruption-preview" class="disruption-preview" style="display: none"></div>
+          </div>
         </div>
 
-        <!-- ОПЦІОНАЛЬНИЙ ТРЕКЕР ВОДИ -->
-        <div class="card water-card" id="water-tracker-card" style="display: none">
+        <!-- ТРЕКЕР ВОДИ -->
+        <div class="card water-card" id="water-tracker-card">
           <div class="card-header wrap">
             <div>
-              <h2>Гідратація (опціонально)</h2>
+              <h2>Гідратація</h2>
               <p class="muted-text" id="water-status-text">Випито 0.0 з 2.0 л (ціль: 8 склянок)</p>
             </div>
             <span id="water-badge" class="badge">0 / 8 💧</span>
@@ -253,6 +283,18 @@
           <div class="water-controls">
             <button type="button" id="water-minus-btn" class="btn btn-secondary">−1 склянка</button>
             <button type="button" id="water-plus-btn" class="btn btn-primary">+1 склянка</button>
+          </div>
+
+          <div class="water-insights-box">
+            <div class="water-progress-row">
+              <span class="muted-text">Прогрес мети (2.0 л)</span>
+              <strong id="water-pct-label">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="water-progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="water-mini-stats" id="water-mini-stats"></div>
+            <div class="next-step-tip" id="today-next-step-tip"></div>
           </div>
         </div>
       </div>
@@ -384,12 +426,35 @@
         </div>
       </div>
 
-      <!-- РЕЗУЛЬТАТИ ЕКСПЕРИМЕНТІВ -->
+      <!-- ПОЯСНЮВАНІ ПЕРСОНАЛЬНІ ВИСНОВКИ ТА ЧАСОВІ ПАТЕРНИ -->
+      <div class="analytics-grid" style="margin-top: 16px">
+        <div class="card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Пояснювані персональні висновки</h2>
+              <span class="muted-text">Кожен висновок містить джерело даних, закономірність і рівень надійності</span>
+            </div>
+          </div>
+          <div id="analytics-explainable-insights" class="drivers-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header wrap">
+            <div>
+              <h2>Будні vs Вихідні та часові патерни</h2>
+              <span class="muted-text">Порівняння ритму та пікового часу фокусу</span>
+            </div>
+          </div>
+          <div id="analytics-patterns-box" class="drivers-list"></div>
+        </div>
+      </div>
+
+      <!-- РЕЗУЛЬТАТИ HABITLAB -->
       <div class="card" style="margin-top: 16px">
         <div class="card-header wrap">
           <div>
-            <h2>Експерименти: чи дійсно зміна звички покращила результати?</h2>
-            <p class="muted-text">Порівняння «До» і «Після» · Додати новий експеримент можна у вкладці «Керування»</p>
+            <h2>HabitLab: лабораторія персональних експериментів</h2>
+            <p class="muted-text">Перевірка достатності вибірки, сторонніх чинників, порівняння «До / Після» та експорт CSV / PDF · Створити експеримент можна у «Керуванні»</p>
           </div>
         </div>
         <div id="experiments-list" class="experiments-list"></div>
@@ -453,6 +518,7 @@
           </div>
 
           <div class="harmony-breakdown-box" id="harmony-breakdown-box"></div>
+          <p id="harmony-methodology-note" class="muted-text" style="font-size: 0.78rem; margin-top: 8px; text-align: center"></p>
         </div>
 
         <div class="card">
@@ -622,14 +688,27 @@
               <button type="button" id="manage-demo-reset-btn" class="btn btn-secondary btn-sm">Оновити демо-дані</button>
             </div>
           </div>
+          <div class="setting-row">
+            <div>
+              <strong>Резервне копіювання (JSON Експорт / Імпорт)</strong>
+              <p class="muted-text">Збережи або віднови всі реальні дані без підключення до інтернету</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="export-json-btn" class="btn btn-secondary btn-sm">⬇ Експорт JSON</button>
+              <label class="btn btn-secondary btn-sm" style="cursor: pointer">
+                ⬆ Імпорт JSON
+                <input type="file" id="import-json-input" accept=".json,application/json" style="display: none" />
+              </label>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header wrap">
           <div>
-            <h2>Створити експеримент зі звичкою</h2>
-            <p class="muted-text">Запусти перевірку гіпотези; результати «До» і «Після» відображаються у вкладці «Аналітика»</p>
+            <h2>HabitLab: створити персональний експеримент</h2>
+            <p class="muted-text">Задай гіпотезу, метрику та тривалість спостереження; аналітичний звіт і експорт у CSV/PDF — у вкладці «Аналітика»</p>
           </div>
         </div>
         <form id="experiment-form" class="planner-form" style="margin-bottom: 0">
@@ -638,6 +717,11 @@
             <option value="energy">Метрика: Енергія (1–5)</option>
             <option value="focus">Метрика: Фокус-хвилини</option>
             <option value="completion">Метрика: % виконання звичок</option>
+          </select>
+          <select id="exp-days-select" aria-label="Період спостереження">
+            <option value="7">Період: 7 днів</option>
+            <option value="14" selected>Період: 14 днів</option>
+            <option value="21">Період: 21 день</option>
           </select>
           <input type="text" id="exp-hypothesis-input" placeholder="Гіпотеза (напр. ранній сон підвищить енергію)..." maxlength="90" />
           <button type="submit" class="btn btn-primary">+ Запустити експеримент</button>
